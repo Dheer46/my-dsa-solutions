@@ -14,34 +14,28 @@ public:
     vector<int> postorderTraversal(TreeNode* root) {
         vector<int> ans;
         stack<TreeNode*> st;
-        TreeNode* curr = root;
 
-        while(curr != NULL || !st.empty()) {
+        if (root == nullptr) {
+            return ans;
+        }
 
-            if(curr != NULL) {
-                st.push(curr);
-                curr = curr->left;
+        st.push(root);
+
+        while (!st.empty()) {
+            TreeNode* curr = st.top();
+            st.pop();
+            ans.push_back(curr->val);
+
+            if (curr->left) {
+                st.push(curr->left);
             }
-            else {
-                TreeNode* temp = st.top()->right;
 
-                if(temp == NULL) {
-                    temp = st.top();
-                    st.pop();
-                    ans.push_back(temp->val);
-
-                    while(!st.empty() && temp == st.top()->right) {
-                        temp = st.top();
-                        st.pop();
-                        ans.push_back(temp->val);
-                    }
-                }
-                else {
-                    curr = temp;
-                }
+            if (curr->right) {
+                st.push(curr->right);
             }
         }
 
+        reverse(ans.begin(), ans.end());
         return ans;
     }
 };
